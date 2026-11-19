@@ -289,31 +289,28 @@ El historial suele estar lleno de capturas de pantalla (54 de 60 elementos en un
 momento dado). CopyQ las muestra como miniaturas, y varias eran capturas *de la
 propia CopyQ*. Eso parece un fallo de renderizado y no lo es.
 
-## Nemo (gestor de archivos)
+## Dolphin (gestor de archivos)
 
-El menú «Abrir con» de VS Code / Sublime / Obsidian está resuelto con **dos
-mecanismos distintos**, porque los tres gestos no son el mismo problema.
+Es el único gestor y el predeterminado de `inode/directory` (Nemo se
+desinstaló). Copilot+E (`Meta+Shift+E`) lo abre en KDE y en Hyprland. Vista
+previa: panel de información (`F11`) y miniaturas.
 
-Clic sobre un **archivo** o una **carpeta**: Nemo ya tiene «Abrir con» nativo. Solo
-faltaba que las apps estuvieran asociadas al tipo MIME. Se añaden en
-`~/.config/mimeapps.list` bajo `[Added Associations]` — **no** copiando el
-`.desktop` a `~/.local/share/applications/`, que lo congelaría y dejaría de
-seguir las actualizaciones del paquete.
+El menú de VS Code / Sublime / Obsidian usa **dos mecanismos**.
 
-Clic en el **fondo vacío**: no existe menú nativo y no hay forma de añadirlo
-salvo con acciones. Van en `~/.local/share/nemo/actions/*.nemo_action`, con
-`Selection=none` — que significa literalmente «clic en el fondo», no «ninguna
-acción» — y `%P`, la ruta de la carpeta actual.
+Clic sobre un **archivo** o una **carpeta**: el «Abrir con» nativo. Las apps se
+asocian al tipo MIME en `~/.config/mimeapps.list` bajo `[Added Associations]` —
+**no** copiando el `.desktop` a `~/.local/share/applications/`, que lo congelaría
+y dejaría de seguir las actualizaciones del paquete.
+
+Submenú **«Abrir en»** (fondo vacío, carpetas y `.md`): service menus de KIO en
+`~/.local/share/kio/servicemenus/`. Uno con `MimeType=inode/directory` sale al
+clic derecho sobre una carpeta y también sobre el fondo, donde `%f` es la carpeta
+actual. Se llama «Abrir en» para no chocar con el «Abrir con» nativo.
 
 ### Las dos trampas
 
-**`actions-tree.json` lleva un objeto en la raíz, no un array.** El archivo que
-agrupa las acciones en el submenú «Abrir con» es
-`~/.config/nemo/actions-tree.json` y su raíz tiene que ser
-`{"toplevel": [ ... ]}`. Con un array suelto, Nemo lo rechaza entero con
-`Structured actions couldn't be set up: … se esperaba un objeto` y las acciones
-aparecen sueltas en la raíz del menú, sin agrupar. El `uuid` de cada acción es
-su **nombre de archivo con extensión**.
+**Los service menus locales tienen que ser ejecutables.** Sin `chmod +x`, KIO
+los ignora en silencio.
 
 **Una asociación añadida se convierte en el predeterminado si no hay uno fijado.**
 Al añadir `text/plain=code.desktop` a `[Added Associations]`, el doble clic en un
@@ -325,17 +322,10 @@ Al añadir `text/plain=code.desktop` a `[Added Associations]`, el doble clic en 
 
 No abre carpetas, abre **bóvedas**, y su `.desktop` solo entiende
 `x-scheme-handler/obsidian`. Pasarle una ruta no hace nada. Por eso no va por MIME
-sino con `abrir-obsidian.sh`, que construye `obsidian://open?path=…` con la ruta
-percent-encoded (sin eso se rompe con espacios y acentos). Si la carpeta no es una
-bóveda, Obsidian pregunta si crear una: es su comportamiento normal.
-
-### Depurar
-
-    nemo --quit
-    NEMO_DEBUG=Actions nemo --debug
-
-Nemo solo registra las acciones que **descarta**. Si la tuya no sale en el log,
-la aceptó.
+sino con `~/.local/bin/abrir-obsidian`, que construye `obsidian://open?path=…`
+con la ruta percent-encoded (sin eso se rompe con espacios y acentos). Si la
+carpeta no es una bóveda, Obsidian pregunta si crear una: es su comportamiento
+normal.
 
 ## Cómo verificar que todo sigue en pie
 

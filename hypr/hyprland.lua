@@ -229,7 +229,7 @@ hl.bind("XF86PowerOff", hl.dsp.exec_cmd("~/.config/hypr/scripts/power-panel.py")
 -- Úsala como modificador: mantén Copilot + letra para lanzar apps
 hl.bind("SUPER + SHIFT + f", hl.dsp.exec_cmd("firefox"))
 hl.bind("SUPER + SHIFT + t", hl.dsp.exec_cmd("kitty"))
-hl.bind("SUPER + SHIFT + e", hl.dsp.exec_cmd("nemo"))
+hl.bind("SUPER + SHIFT + e", hl.dsp.exec_cmd("dolphin"))
 hl.bind("SUPER + SHIFT + c", hl.dsp.exec_cmd("google-chrome-stable --password-store=basic"))
 
 -- Emoji
@@ -264,8 +264,8 @@ hl.window_rule({
 -- Waybar: opacity base 0.7 siempre (el hover lo maneja CSS en módulos)
 hl.window_rule({ name = "waybar-opacity", match = { class = "^(waybar)$" }, opacity = "0.7 0.7" })
 
--- Nemo: opacidades Tron (blur viene del decoration global)
-hl.window_rule({ name = "nemo-opacity", match = { class = "^(nemo)$" }, opacity = "0.75 0.85" })
+-- Dolphin: opacidades Tron (blur viene del decoration global)
+hl.window_rule({ name = "dolphin-opacity", match = { class = "^(org.kde.dolphin)$" }, opacity = "0.75 0.85" })
 
 -- CopyQ como panel lateral derecho. No es layer-shell (es Qt), es una ventana
 -- flotante; visualmente hace el mismo papel que swaync.
