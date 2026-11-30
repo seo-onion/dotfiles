@@ -295,14 +295,14 @@ Es el único gestor y el predeterminado de `inode/directory` (Nemo se
 desinstaló). Copilot+E (`Meta+Shift+E`) lo abre en KDE y en Hyprland. Vista
 previa: panel de información (`F11`) y miniaturas.
 
-El menú de VS Code / Sublime / Obsidian usa **dos mecanismos**.
+El menú de VS Code / Sublime usa **dos mecanismos**.
 
 Clic sobre un **archivo** o una **carpeta**: el «Abrir con» nativo. Las apps se
 asocian al tipo MIME en `~/.config/mimeapps.list` bajo `[Added Associations]` —
 **no** copiando el `.desktop` a `~/.local/share/applications/`, que lo congelaría
 y dejaría de seguir las actualizaciones del paquete.
 
-Submenú **«Abrir en»** (fondo vacío, carpetas y `.md`): service menus de KIO en
+Submenú **«Abrir en»** (fondo vacío y carpetas): service menus de KIO en
 `~/.local/share/kio/servicemenus/`. Uno con `MimeType=inode/directory` sale al
 clic derecho sobre una carpeta y también sobre el fondo, donde `%f` es la carpeta
 actual. Se llama «Abrir en» para no chocar con el «Abrir con» nativo.
@@ -317,15 +317,6 @@ Al añadir `text/plain=code.desktop` a `[Added Associations]`, el doble clic en 
 `.txt` pasó de nvim a VS Code sin avisar. Para que solo aparezca en la lista de
 «Abrir con» sin robar el predeterminado, hay que fijar el que ya había en
 `[Default Applications]`.
-
-### Obsidian es el caso raro
-
-No abre carpetas, abre **bóvedas**, y su `.desktop` solo entiende
-`x-scheme-handler/obsidian`. Pasarle una ruta no hace nada. Por eso no va por MIME
-sino con `~/.local/bin/abrir-obsidian`, que construye `obsidian://open?path=…`
-con la ruta percent-encoded (sin eso se rompe con espacios y acentos). Si la
-carpeta no es una bóveda, Obsidian pregunta si crear una: es su comportamiento
-normal.
 
 ## Cómo verificar que todo sigue en pie
 
